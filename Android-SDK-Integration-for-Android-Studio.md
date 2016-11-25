@@ -142,24 +142,23 @@ public class BleshTemplateResultReceiver extends BroadcastReceiver {
 }
 ```
 ### Application Class
-Note that if you have an Application class which is defined in AndroidManifest, your application class should extend from com.blesh.sdk.App
+Note that in case of you have an Application class which is defined in AndroidManifest, your application class should extend from **com.blesh.sdk.App** and make definitions in AndroidManifest as below.
+
+``` AndroidManifest
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+
+   <application
+        android:name=".App"
+        tools:replace="android:name"
+...
+```
 
 ### AndroidManifest 
 
 Register service and broadcast receiver in your AndroidManifest.xml as below between application tags.
 
 ```xml
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-
-...
-
-   <application
-        android:name=".App"
-        tools:replace="android:name"
-
-...
-
         <receiver
             android:name=".blesh.BleshTemplateResultReceiver"
             android:enabled="true"
