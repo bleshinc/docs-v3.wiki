@@ -2,13 +2,15 @@
 
 #### Importing Blesh Android SDK
 
-You must make sure all the dependencies are added in your build.gradle file, along with the required permissions in your AndroidManifest.xml file of your application module. Here is the [example application](https://github.com/bleshinc/docs/tree/master/BleshDemo) to see how to integrate the Blesh SDK.
+You must make sure all the dependencies are added in your build.gradle file, along with the required permissions in your AndroidManifest.xml file of your application module. 
 
-[ ![Download](https://api.bintray.com/packages/bleshinc/blesh/sdk/images/download.svg) ](https://bintray.com/bleshinc/blesh/sdk/_latestVersion)
+[Blesh Androis SDK v3.2](https://drive.google.com/drive/u/0/folders/0B5poQCFH-QMjalQ0NWdhQ1FIb1U)
 
-#### Manually importing the .aar file
+#### Importing the .aar file
 
 In Android Studio, go to **File->New->New Module** then select **Import .JAR/.AAR Package.** Choose Blesh-SDK-{version}-release.aar you downloaded in the previous step. This should create a new library module, with nothing in it but the Blesh SDK only. Then you can simply import this module and add necessary dependencies in your application module's build.gradle.
+
+Define multiDexEnabled true in defaultConfig.
 
 Modify build.gradle of your application as shown below;
 
@@ -16,12 +18,19 @@ Modify build.gradle of your application as shown below;
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
     compile project(':Blesh-SDK-{version}-release')
-    compile 'com.android.support:appcompat-v7:23.3.0'
-    compile 'com.google.android.gms:play-services-ads:8.4.0'
-    compile 'com.google.android.gms:play-services-location:8.4.0'
-    compile 'com.google.code.gson:gson:2.6.2'
-    compile 'com.squareup.okhttp:okhttp:2.7.5'
+    compile 'com.android.support:appcompat-v7:25.0.1'
+    compile 'com.android.support:support-v4:25.0.1'
+    compile 'com.google.android.gms:play-services-ads:10.0.0'
+    compile 'com.google.android.gms:play-services-location:10.0.0'
     compile 'com.nostra13.universalimageloader:universal-image-loader:1.9.5'
+    compile 'com.squareup.retrofit2:retrofit:2.1.0'
+    compile 'com.squareup.retrofit2:converter-gson:2.1.0'
+    compile 'com.google.dagger:dagger:2.7'
+    compile 'com.google.dagger:dagger-compiler:2.7'
+    compile 'com.squareup.okhttp3:logging-interceptor:3.4.1'
+    compile 'org.altbeacon:android-beacon-library:2.9.1'
+    compile 'com.google.code.gson:gson:2.7'
+    compile 'com.android.support:multidex:1.0.1'
 }
 ```
 
@@ -41,7 +50,7 @@ android {
 
 The manifest definitions and permissions we are using, will be automatically merged with your application module's manifest, once you import Blesh SDK into project as shown above. However, one of the dangerous permissions that Blesh service is using to operate properly, ACCESS_FINE_LOCATION that is, requires you to request for the permission at runtime from your users.
 
-If you are not familiar with how to do that, please refer to our [Blesh Android 6.0 Permissions Guide](https://github.com/bleshinc/docs/wiki/Blesh-Android-6.0-Permissions-Guide) page and see [example application](https://github.com/bleshinc/docs/tree/master/BleshDemo). 
+If you are not familiar with how to do that, please refer to our [Blesh Android 6.0 Permissions Guide](https://github.com/bleshinc/docs-v3/wiki/Blesh-Android-6.0-Permissions-Guide) page.
 
 ### Start
 
@@ -51,7 +60,7 @@ If you are not familiar with how to do that, please refer to our [Blesh Android 
 
 We recommend implementing the following service. Please fill startBlesh function with your provided credentials.
 
-* Keep in mind that optionalKey is optional while integrationId is not, both fields accept only String objects.
+* Keep in mind that optionalKey and integrationId is optional, both fields accept only String objects.
 * integrationId - some unique id in case you'd prefer to customize your content for your users.
 
 ```java
@@ -92,13 +101,6 @@ public class BleshHelperService extends Service {
         } catch (IllegalArgumentException e) {
              e.printStackTrace();
         }
-    }
-
-    public void stopBlesh() {
-        Intent intent = new Intent(BleshConstant.BROADCAST_CHANGE_STATE_BLESH);
-        intent.putExtra(BleshConstant.BROADCAST_STOP_BLESH, true);
-        intent.putExtra(BleshConstant.BLESH_CANCEL_AUTOSTART, true);
-        LocalBroadcastManager.getInstance(getApplicationContext()).sendBroadcast(intent);
     }
 
     private void isHostAppRunning(boolean status) {
@@ -165,19 +167,28 @@ If you are using Proguard, add the following parameters to your Proguard config 
 ##----Blesh----##
 -keep class com.blesh.sdk.** { *; }
 -keepattribute InnerClasses
-##----OkHttp----##
--dontwarn rx.**
--dontwarn okio.**
--dontwarn com.squareup.okhttp.**
--keep class com.squareup.okhttp.** { *; }
--keep interface com.squareup.okhttp.** { *; }
+
+##----retrofit----
+# Platform calls Class.forName on types which do not exist on Android to determine platform.
+-dontnote retrofit2.Platform
+# Platform used when running on RoboVM on iOS. Will not be used at runtime.
+-dontnote retrofit2.Platform$IOS$MainThreadExecutor
+# Platform used when running on Java 8 VMs. Will not be used at runtime.
+-dontwarn retrofit2.Platform$Java8
+# Retain generic type information for use by reflection by converters and adapters.
+-keepattributes Signature
+# Retain declared checked exceptions for use by a Proxy instance.
+-keepattributes Exceptions
+
 ##----Gson----##
 -keepattributes Signature
 -keepattributes *Annotation*
 -keep class sun.misc.Unsafe { *; }
 -keep class com.google.gson.examples.android.model.** { *; }
+
 ##----universal-image-loader----##
 -keep class com.nostra13.universalimageloader.** { *; }
+
 ##----google-play-services----##
 -keep class * extends java.util.ListResourceBundle {
     protected Object[][] getContents();
