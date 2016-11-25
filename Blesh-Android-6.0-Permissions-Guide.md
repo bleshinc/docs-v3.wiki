@@ -24,8 +24,10 @@ Below is the full list of manifest definitions for permissions required by Blesh
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <!--dangerous permissions - runtime access-->
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.CALL_PHONE" />
 
 <uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
 ````
