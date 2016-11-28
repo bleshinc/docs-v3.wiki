@@ -30,6 +30,26 @@ You can, of course, get more privileges, but NSLocationAlwaysUsage permission is
 **Key:** NSLocationAlwaysUsageDescription
 **Value:** “Your app requires this permission for serving with the best results”
 
+**Key:** NSAppTransportSecurity
+**Value:** NSAllowsArbitraryLoads
+
+**Key:** NSPhotoLibraryUsageDescription
+**Value:** “Your app requires this permission for taking screenshot of campaigns”
+
+Or you can copy & paste the following text to you info.plist file. 
+
+<key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <true/>
+    </dict>
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>Your app requires this permission for serving with the best results.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Your app requires this permission for taking screenshots of campaigns. </string>
+
+![](http://blesh.com/img/bleshinfoplist.png)
+
 ## Blesh Notification Sound
 
 Include [BleshNotification.caf](https://www.dropbox.com/s/uex2pnkhgyid02e/BleshNotification.caf?dl=0) in your resources. It will appear as below.
@@ -37,8 +57,6 @@ Include [BleshNotification.caf](https://www.dropbox.com/s/uex2pnkhgyid02e/BleshN
 ![](http://www.blesh.com/wp-content/uploads/2016/08/sound.png)
 
 ## Defining Appdelegate
-
-Lets do some coding now. 
 
 BleshSDK needs to be defined in AppDelegate as shown below. This also helps your application to manage local notifications.
 
@@ -75,20 +93,14 @@ BleshSDK needs to be defined in AppDelegate as shown below. This also helps your
 
 ## Initializing Blesh SDK
 
-Now you can give information about your subscriber to the platform.
-
 This step involves initializing the BleshSDK in your project once the user credentials are received. If you do not have an APIUser and an APIKey please sign-in to Blesh CMS Platform. APIUser and APIKey are shown next to application definition in your account.
-
-Integration Type needs to be “M”. IntegrationId field is for the unique subscriber token. You can give any information which makes the subscriber unique in your application’s understanding.
 
 ```
 [[Blesh sharedInstance] initBleshWithAPIUser:@"APIUser"
-                                      APIKey:@"APIKey"
-                              integrationType:@"M"
-                                integrationId:@"integrationId"
-                                    pushToken:@"Push Notification Token"
-                                  optionalKey:@"Optional Key"];
+                                      APIKey:@"APIKey"];
 ```
+
+There are also other optional parameters. Integration Type is set default to be “M”. IntegrationId field is for the unique subscriber token. You can give any information which makes the subscriber unique in your application’s understanding. Push Token and Optional Key parameters are supplementary parameters reserved for future reference. 
 
 ## Receiving User Interactions
 
@@ -99,18 +111,6 @@ Once the user receives the push notification and opens it; BleshSDK informs your
 ```
 
 That’s all. Now you can assign a campaign using Blesh CMS Platform – My Campaigns section.
-
-Info.plist changes
-```
-<key>NSAppTransportSecurity</key>
-<dict>
-	<key>NSAllowsArbitraryLoads</key>
-	<true/>
-</dict>
-<key>NSLocationAlwaysUsageDescription</key>
-<string>Bu izin, uygulamanın en iyi şekilde çalışması için gerekmektedir.</string>
-```
-![](http://blesh.com/img/bleshinfoplist.png)
 
 If you have an iBeacon, you can also experience the iBeacon campaign from your application. In order to do that, don’t forget to mount your iBeacon with corresponding UUID, Major and Minor values to the Blesh CMS Platform.
 
