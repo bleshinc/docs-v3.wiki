@@ -38,6 +38,7 @@ You can, of course, get more privileges, but NSLocationAlwaysUsage permission is
 
 Or you can copy & paste the following text to you info.plist file. 
 
+```
 <key>NSAppTransportSecurity</key>
     <dict>
         <key>NSAllowsArbitraryLoads</key>
@@ -47,6 +48,7 @@ Or you can copy & paste the following text to you info.plist file.
     <string>Your app requires this permission for serving with the best results.</string>
     <key>NSPhotoLibraryUsageDescription</key>
     <string>Your app requires this permission for taking screenshots of campaigns. </string>
+```
 
 ![](http://blesh.com/img/bleshinfoplist.png)
 
