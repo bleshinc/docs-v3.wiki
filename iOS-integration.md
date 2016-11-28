@@ -15,6 +15,8 @@ Other required frameworks are below. You need to import those to your project, a
 
 > Accelerate.framework, AudioToolBox.framework, CoreLocation.framework, CoreBluetooth.framework, CoreTelephony.framework and SystemConfiguration.framework.
 
+Please note that if your application uses IDFA, AdSupport.framework also needs to be imported.
+
 Find the reference image below.
 
 ![](http://www.blesh.com/wp-content/uploads/2016/08/others.png)
