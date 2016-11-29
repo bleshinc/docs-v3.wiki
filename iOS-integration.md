@@ -97,14 +97,17 @@ BleshSDK needs to be defined in AppDelegate as shown below. This also helps your
 
 ## Initializing Blesh SDK
 
-This step involves initializing the BleshSDK in your project once the user credentials are received. If you do not have an APIUser and an APIKey please sign-in to Blesh CMS Platform. APIUser and APIKey are shown next to application definition in your account.
+This step involves initializing the BleshSDK in your project once the user credentials are received. If you do not have an APIUser and an APIKey please sign-in to Blesh CMS Platform. APIUser and APIKey are shown next to application definition in your account. Integration Type should be set as “M”. Remaining parameters are optional. IntegrationId field is for the unique subscriber token. You can give any information which makes the subscriber unique in your application’s understanding. Push Token and Optional Key parameters are supplementary parameters reserved for future reference.
 
 ```
 [[Blesh sharedInstance] initBleshWithAPIUser:@"APIUser"
-                                      APIKey:@"APIKey"];
+                                      APIKey:@"APIKey"
+                             integrationType:@"M"
+                               integrationId:@""
+                                   pushToken:@""
+                                 optionalKey:@""];
 ```
-
-There are also other optional parameters. Integration Type is set default to be “M”. IntegrationId field is for the unique subscriber token. You can give any information which makes the subscriber unique in your application’s understanding. Push Token and Optional Key parameters are supplementary parameters reserved for future reference. 
+ 
 
 ## Receiving User Interactions
 
