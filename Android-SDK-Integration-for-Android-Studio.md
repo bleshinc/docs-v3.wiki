@@ -133,10 +133,13 @@ public class BleshTemplateResultReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         if (intent.getAction().equals(BleshConstant.BLESH_TEMPLATE_RESULT_ACTION)) {
-            Log.w(TAG, "received action type:" + intent.getStringExtra(BleshConstant.BLESH_ACTION_TYPE));
-            Log.w(TAG, "received action value:" + intent.getStringExtra(BleshConstant.BLESH_ACTION_VALUE));
+           if (intent.getStringExtra(BleshConstant.BLESH_ACTION_TYPE) != null &&
+                    intent.getStringExtra(BleshConstant.BLESH_ACTION_VALUE) != null) {
+                 Log.w(TAG, "received action type:" + intent.getStringExtra(BleshConstant.BLESH_ACTION_TYPE));
+                 Log.w(TAG, "received action value:" + intent.getStringExtra(BleshConstant.BLESH_ACTION_VALUE));
 
-            // TODO - Your custom action here
+                 // TODO - Your custom action here
+            }
         }
     }
 }
