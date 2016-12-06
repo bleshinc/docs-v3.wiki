@@ -116,5 +116,3 @@ Once the user receives the push notification and opens it; BleshSDK informs your
 ```
 [[Blesh sharedInstance] setDidCloseCampaignView:^(NSString* valueType,NSString* value){}];
 ```
-
-That’s all. Now you can assign a campaign using Blesh CMS Platform – My Campaigns section.
