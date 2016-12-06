@@ -24,10 +24,8 @@ dependencies {
     compile 'com.google.android.gms:play-services-location:10.0.1'
     compile 'com.nostra13.universalimageloader:universal-image-loader:1.9.5'
     compile 'com.google.dagger:dagger:2.8'
-    annotationProcessor 'com.google.dagger:dagger-compiler:2.8'
     compile 'com.squareup.retrofit2:retrofit:2.1.0'
     compile 'com.squareup.retrofit2:converter-gson:2.1.0'
-    compile 'com.squareup.okhttp3:logging-interceptor:3.4.1'
     compile 'org.altbeacon:android-beacon-library:2.9.1'
     compile 'com.google.code.gson:gson:2.8.0'
 }
