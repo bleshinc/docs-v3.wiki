@@ -4,7 +4,7 @@
 
 You must make sure all the dependencies are added in your build.gradle file, along with the required permissions in your AndroidManifest.xml file of your application module. 
 
-[Download: Blesh Android SDK v3.2](https://drive.google.com/drive/u/0/folders/0B5poQCFH-QMjalQ0NWdhQ1FIb1U)
+[Download: Blesh Android SDK v3.2.1](https://drive.google.com/drive/u/0/folders/0B5poQCFH-QMjalQ0NWdhQ1FIb1U)
 
 #### Importing the .aar file
 
@@ -20,17 +20,16 @@ dependencies {
     compile project(':Blesh-SDK-{version}-release')
     compile 'com.android.support:appcompat-v7:25.0.1'
     compile 'com.android.support:support-v4:25.0.1'
-    compile 'com.google.android.gms:play-services-ads:10.0.0'
-    compile 'com.google.android.gms:play-services-location:10.0.0'
+    compile 'com.google.android.gms:play-services-ads:10.0.1'
+    compile 'com.google.android.gms:play-services-location:10.0.1'
     compile 'com.nostra13.universalimageloader:universal-image-loader:1.9.5'
+    compile 'com.google.dagger:dagger:2.8'
+    annotationProcessor 'com.google.dagger:dagger-compiler:2.8'
     compile 'com.squareup.retrofit2:retrofit:2.1.0'
     compile 'com.squareup.retrofit2:converter-gson:2.1.0'
-    compile 'com.google.dagger:dagger:2.7'
-    compile 'com.google.dagger:dagger-compiler:2.7'
     compile 'com.squareup.okhttp3:logging-interceptor:3.4.1'
     compile 'org.altbeacon:android-beacon-library:2.9.1'
-    compile 'com.google.code.gson:gson:2.7'
-    compile 'com.android.support:multidex:1.0.1'
+    compile 'com.google.code.gson:gson:2.8.0'
 }
 ```
 
@@ -145,15 +144,16 @@ public class BleshTemplateResultReceiver extends BroadcastReceiver {
 }
 ```
 ### Application Class
-Note that in case of you have an Application class which is defined in AndroidManifest, your application class should extend from **com.blesh.sdk.App** and make definitions in AndroidManifest as below.
+If you have Application class add the init call as below. If don't, create an Application class and also define it in your AndroidManifest.
 
-``` AndroidManifest
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+```java
+public class YourApplicationClass extends Application {
+    @Override
+    public void onCreate() {
+        super.onCreate();
 
-   <application
-        android:name=".App"
-        tools:replace="android:name"
+        BleshSdkComponent.init(this);
+    }
 ...
 ```
 
@@ -162,6 +162,11 @@ Note that in case of you have an Application class which is defined in AndroidMa
 Register service and broadcast receiver in your AndroidManifest.xml as below between application tags.
 
 ```xml
+
+   <application android:name=".YourApplicationClass"
+
+...
+
         <receiver
             android:name=".blesh.BleshTemplateResultReceiver"
             android:enabled="true"
