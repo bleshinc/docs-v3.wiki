@@ -1,7 +1,3 @@
-## Implementation Guide
-
-[Download Blesh iOS SDK](https://drive.google.com/open?id=0BwcNi0RzIzXiS3Rwc05JR29PRFk)
-
 
 ### Importing Blesh SDK Framework in your Xcode project
 
