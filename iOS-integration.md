@@ -104,7 +104,7 @@ This step involves initializing the BleshSDK in your project once the user crede
                                  optionalKey:@""];
 ```
 
-In order to continue to receive notifications even when the app is killed/not running in the background, invoking Blesh initialisation method should not require the application to be in the foreground. A bad example for this would be calling Blesh init method under applicationWillEnterForeground. Please note that best practice is initialising Blesh under applicationDidFinishLaunchingWithOptions in the app delegate.
+In order to continue to receive notifications even when the app is killed/not running in the background, invoking Blesh initialisation method should not require the application to be in the foreground. Please note that best practice is initialising Blesh under applicationDidFinishLaunchingWithOptions in the app delegate.
 
 ## Receiving User Interactions
 
