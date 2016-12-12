@@ -4,7 +4,7 @@
 
 You must make sure all the dependencies are added in your build.gradle file, along with the required permissions in your AndroidManifest.xml file of your application module. 
 
-[Download: Blesh Android SDK v3.2.1](https://drive.google.com/drive/u/0/folders/0B5poQCFH-QMjalQ0NWdhQ1FIb1U)
+[Download: Blesh Android SDK v3.2.2](https://drive.google.com/drive/u/0/folders/0B5poQCFH-QMjalQ0NWdhQ1FIb1U)
 
 #### Importing the .aar file
 
