@@ -18,7 +18,6 @@ Modify build.gradle of your application as shown below;
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
     compile project(':Blesh-SDK-{version}-release')
-    compile 'com.android.support:appcompat-v7:25.0.1'
     compile 'com.android.support:support-v4:25.0.1'
     compile 'com.google.android.gms:play-services-ads:10.0.1'
     compile 'com.google.android.gms:play-services-location:10.0.1'
