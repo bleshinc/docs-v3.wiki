@@ -10,8 +10,6 @@ You must make sure all the dependencies are added in your build.gradle file, alo
 
 In Android Studio, go to **File->New->New Module** then select **Import .JAR/.AAR Package.** Choose Blesh-SDK-{version}-release.aar you downloaded in the previous step. This should create a new library module, with nothing in it but the Blesh SDK only. Then you can simply import this module and add necessary dependencies in your application module's build.gradle.
 
-Define multiDexEnabled true in defaultConfig.
-
 Modify build.gradle of your application as shown below;
 
 ```gradle
