@@ -18,7 +18,7 @@ Import BleshSDK.framework in your Xcode project. Find the reference image below.
 
 ![](http://www.blesh.com/wp-content/uploads/2016/08/BleshSDKframework.png)
 
-## Other Frameworks
+#### Other Frameworks
 
 Other required frameworks are below. You need to import those to your project, as well.
 
