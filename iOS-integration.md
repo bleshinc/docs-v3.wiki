@@ -12,6 +12,8 @@ Then, run the following command in your terminal:
 pod install
 ```
 
+**After installing a pod, please make sure to open your project using .xcworkspace extension.
+
 ### Manually Importing Blesh SDK Framework in your Xcode project
 
 Import BleshSDK.framework in your Xcode project. Find the reference image below.
