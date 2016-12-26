@@ -1,11 +1,18 @@
+Suggested way of integrating BleshSDK is using Cocoapods. Just add the following line into your podfile. 
 
-### Importing Blesh SDK Framework in your Xcode project
+pod 'BleshSDK'
+
+Then, run the following command in your terminal: 
+
+pod install
+
+### Manually Importing Blesh SDK Framework in your Xcode project
 
 Import BleshSDK.framework in your Xcode project. Find the reference image below.
 
 ![](http://www.blesh.com/wp-content/uploads/2016/08/BleshSDKframework.png)
 
-### Other Frameworks
+## Other Frameworks
 
 Other required frameworks are below. You need to import those to your project, as well.
 
