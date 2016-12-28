@@ -1,4 +1,6 @@
-### Cocoapods
+## 1. Integration
+
+### 1.1. Integration with Cocoapods
 
 Suggested way of integrating BleshSDK is using Cocoapods. Just add the following line into your podfile. 
 
@@ -14,7 +16,7 @@ pod install
 
 **After installing a pod, please make sure to open your project using .xcworkspace extension.
 
-### Manually Importing Blesh SDK Framework in your Xcode project
+### 1.2. Manual Integration
 
 Import BleshSDK.framework in your Xcode project. Find the reference image below.
 
@@ -32,7 +34,7 @@ Find the reference image below.
 
 ![](http://www.blesh.com/wp-content/uploads/2016/08/others.png)
 
-## Configuring Info.plist
+## 2. Configuring Info.plist
 
 To provide best UX for your subscribers you need to have some permissions after your application is installed. Per iOS User guides apps can ask for required permissions with their own sentences. These configurations can be tuned under Info.plist folder.
 
@@ -65,13 +67,13 @@ Or you can copy & paste the following text to you info.plist file.
 
 ![](http://blesh.com/img/bleshinfoplist.png)
 
-## Blesh Notification Sound
+## 3. Blesh Notification Sound
 
 Include [BleshNotification.caf](https://www.dropbox.com/s/uex2pnkhgyid02e/BleshNotification.caf?dl=0) in your resources. It will appear as below.
 
 ![](http://www.blesh.com/wp-content/uploads/2016/08/sound.png)
 
-## Defining Appdelegate
+## 4. Defining Appdelegate
 
 BleshSDK needs to be defined in AppDelegate as shown below. This also helps your application to manage local notifications.
 
@@ -106,7 +108,7 @@ BleshSDK needs to be defined in AppDelegate as shown below. This also helps your
 }
 ```
 
-## Initializing Blesh SDK
+## 5. Initializing Blesh SDK
 
 This step involves initializing the BleshSDK in your project once the user credentials are received. If you do not have an APIUser and an APIKey please sign-in to Blesh CMS Platform. APIUser and APIKey are shown next to application definition in your account. Integration Type should be set as “M”. Remaining parameters are optional. IntegrationId field is for the unique subscriber token. You can give any information which makes the subscriber unique in your application’s understanding. Push Token and Optional Key parameters are supplementary parameters reserved for future reference.
 
@@ -121,7 +123,7 @@ This step involves initializing the BleshSDK in your project once the user crede
 
 In order to continue to receive notifications even when the app is killed/not running in the background, invoking Blesh initialisation method should not require the application to be in the foreground. Please note that best practice is initialising Blesh under applicationDidFinishLaunchingWithOptions in the app delegate.
 
-## Receiving User Interactions
+## 6. Receiving User Interactions
 
 Once the user receives the push notification and opens it; BleshSDK informs your app that the user has interacted with your content. In order to receive this information, implement the code block below to your app.
 
