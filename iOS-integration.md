@@ -1,6 +1,6 @@
 ## 1. Integration
 
-### 1.1. Integration with Cocoapods
+### 1.1. Cocoapods Integration
 
 Suggested way of integrating BleshSDK is using Cocoapods. Just add the following line into your podfile. 
 
