@@ -167,7 +167,7 @@ Register service and broadcast receiver in your AndroidManifest.xml as below bet
         <receiver
             android:name=".blesh.BleshTemplateResultReceiver"
             android:enabled="true"
-            android:exported="true" >
+            android:exported="false" >
             <intent-filter>
                 <action android:name="com.blesh.sdk.templateresultaction" />
             </intent-filter>
