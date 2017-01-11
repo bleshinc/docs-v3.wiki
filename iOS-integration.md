@@ -8,6 +8,12 @@ Suggested way of integrating BleshSDK is using Cocoapods. Just add the following
 pod 'BleshSDK'
 ```
 
+#### *If your application uses IDFA, please use below command: 
+
+```
+pod 'BleshSDK'   , '3.2.2.4'
+```
+
 Then, run the following command in your terminal: 
 
 ```
