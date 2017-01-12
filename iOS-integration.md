@@ -5,13 +5,13 @@
 Suggested way of integrating BleshSDK is using Cocoapods. Just add the following line into your podfile. 
 
 ```
-pod 'BleshSDK'
+pod 'BleshSDK', :git => 'https://github.com/bleshcom/BleshSDKPod.git', :branch => 'master' 
 ```
 
 #### *If your application uses IDFA, please use below command: 
 
 ```
-pod 'BleshSDK'   , '3.2.2.4'
+pod 'BleshSDK', :git => 'https://github.com/bleshcom/BleshSDKPod.git', :branch => 'IDFA' 
 ```
 
 Then, run the following command in your terminal: 
