@@ -24,6 +24,18 @@ pod install
 
 ### 1.2. Manual Integration
 
+You can download BleshSDK.framework from the address below.
+
+```
+https://github.com/bleshcom/BleshSDKPod
+``` 
+
+#### *If your application uses IDFA, please use the below link: 
+
+```
+https://github.com/bleshcom/BleshSDKPod/tree/IDFA
+``` 
+
 Import BleshSDK.framework in your Xcode project. Find the reference image below.
 
 ![](http://www.blesh.com/wp-content/uploads/2016/08/BleshSDKframework.png)
