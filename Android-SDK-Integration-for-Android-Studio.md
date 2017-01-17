@@ -1,63 +1,54 @@
-## Android Studio
+## 1. Adding Blesh Android SDK dependency to your project
 
-#### Importing Blesh Android SDK
+### Gradle & jcenter
 
-You must make sure all the dependencies are added in your build.gradle file, along with the required permissions in your AndroidManifest.xml file of your application module. 
+Make sure jcenter repository is included in your project's top level build.gradle file. This should be done automatically by Android Studio whenever you create new project. 
 
-[Download: Blesh Android SDK v3.2.3](https://drive.google.com/drive/u/0/folders/0B5poQCFH-QMjalQ0NWdhQ1FIb1U)
+##### MyApplication/build.gradle
+```java
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+buildscript {
+    repositories {
+        jcenter()
 
-#### Importing the .aar file
-
-In Android Studio, go to **File->New->New Module** then select **Import .JAR/.AAR Package.** Choose Blesh-SDK-{version}-release.aar you downloaded in the previous step. This should create a new library module, with nothing in it but the Blesh SDK only. Then you can simply import this module and add necessary dependencies in your application module's build.gradle.
-
-Modify build.gradle of your application as shown below;
-
-```gradle
-dependencies {
-    compile fileTree(dir: 'libs', include: ['*.jar'])
-    compile project(':Blesh-SDK-{version}-release')
-    compile 'com.android.support:support-v4:25.0.1'
-    compile 'com.google.android.gms:play-services-ads:10.0.1'
-    compile 'com.google.android.gms:play-services-location:10.0.1'
-    compile 'com.nostra13.universalimageloader:universal-image-loader:1.9.5'
-    compile 'com.google.dagger:dagger:2.8'
-    annotationProcessor 'com.google.dagger:dagger-compiler:2.8'
-    compile 'com.squareup.retrofit2:retrofit:2.1.0'
-    compile 'com.squareup.retrofit2:converter-gson:2.1.0'
-    compile 'com.squareup.okhttp3:logging-interceptor:3.4.1'
-    compile 'org.altbeacon:android-beacon-library:2.9.1'
-    compile 'com.google.code.gson:gson:2.8.0'
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:{gradle_version}'
+    }
 }
-```
 
-**Hint: All of the above dependencies must be present in your application module's build.gradle file. Missing dependencies may not prevent your project from being compiled but they will cause runtime exceptions.**
-
-If you encounter ["okio-1.0.0.jar: Invalid package reference in library; not included in Android: java.nio.file. Referenced from okio.Okio"](https://github.com/square/okhttp/issues/1346) issue add the following option in build.gradle of your application module;
-
-```gradle
-android {
-    lintOptions {
-        abortOnError false
+allprojects {
+    repositories {
+        jcenter()
     }
 }
 ```
 
-### Required Permissions as of Android 6.0
+##### MyApplication/app/build.gradle
+Add Blesh Android SDK dependency to your build.gradle
 
-The manifest definitions and permissions we are using, will be automatically merged with your application module's manifest, once you import Blesh SDK into project as shown above. However, one of the dangerous permissions that Blesh service is using to operate properly, ACCESS_FINE_LOCATION that is, requires you to request for the permission at runtime from your users.
+```java
+dependencies {
+    ...
+    compile 'com.blesh.sdk:sdk:3.2.4'
+    ...
+}
+```
+## 2. Required Permissions as of Android 6.0
+
+The manifest definitions and permissions we are using, will be automatically merged with your application module's manifest, once you add Blesh Android SDK dependency into project as shown above. However, one of the dangerous permissions that Blesh is using to operate properly, ACCESS_FINE_LOCATION, requires you to request for the permission at runtime from your users.
 
 If you are not familiar with how to do that, please refer to our [Blesh Android 6.0 Permissions Guide](https://github.com/bleshinc/docs-v3/wiki/Blesh-Android-6.0-Permissions-Guide) page.
 
-### Start
+## 3. Providing API user and key
+Once you delivered your application's package name to us via email, we will register it in our system (ie: com.my.application) and send you API user and key.
 
-**Attention: Please make sure that you delivered your application's package name and we registered it in our system (ie: com.my.application)**
+## 4. Implementing BleshHelperService
 
-#### BleshHelperService
-
-We recommend implementing the following service. Please fill startBlesh function with your provided credentials.
-
-* Keep in mind that optionalKey and integrationId is optional, both fields accept only String objects.
-* integrationId - some unique id in case you'd prefer to customize your content for your users.
+Create a new package named "blesh" in your app package and implement the Service below. 
+ 
+* Keep in mind that optionalKey and integrationId are optional, both fields accept only String objects.
+* integrationId - some unique id (ie: userId) in case you'd prefer to customize your content for your users.
 
 ```java
 public class BleshHelperService extends Service {
@@ -107,44 +98,47 @@ public class BleshHelperService extends Service {
 }
 ```
 
-Now you can start BleshHelperService in your launcher activity's onCreate method in your application.
+Now you can start BleshHelperService in your launcher activity's onCreate() method in your application.
 
 ```java
  startService(new Intent(this, BleshHelperService.class));
 ```
 
-And stop BleshHelperService in onDestroy method.
+And stop BleshHelperService in onDestroy() method.
 
 ```java
  stopService(new Intent(this, BleshHelperService.class));
 ```
 
-### Receiving Global Broadcasts
+## 4. Receiving Global Broadcasts
 We will be using global broadcasts to inform your application for the user interactions, once they receive a template via an assigned beacon and interact with it. BleshTemplateResultReceiver will always be delivered whether the host application is running or not. 
  
 ```java
 public class BleshTemplateResultReceiver extends BroadcastReceiver {
     private static final String TAG = "BleshTemplate";
 
-    @Override
+     @Override
     public void onReceive(Context context, Intent intent) {
-        if (intent.getAction().equals(BleshConstant.BLESH_TEMPLATE_RESULT_ACTION)) {
-           if (intent.getStringExtra(BleshConstant.BLESH_ACTION_TYPE) != null &&
-                    intent.getStringExtra(BleshConstant.BLESH_ACTION_VALUE) != null) {
-                 Log.w(TAG, "received action type:" + intent.getStringExtra(BleshConstant.BLESH_ACTION_TYPE));
-                 Log.w(TAG, "received action value:" + intent.getStringExtra(BleshConstant.BLESH_ACTION_VALUE));
 
-                 // TODO - Your custom action here
+        if (intent.getAction().equals(BleshConstant.BLESH_TEMPLATE_RESULT_ACTION)) {
+
+            String actionType = intent.getStringExtra(BleshConstant.BLESH_ACTION_TYPE);
+            String actionValue = intent.getStringExtra(BleshConstant.BLESH_ACTION_VALUE);
+
+            if (actionType != null && actionValue != null) {
+
+                Log.w(TAG, "received action type:" + actionType);
+                Log.w(TAG, "received action value:" + actionValue);
             }
         }
     }
 }
 ```
-### Application Class
-If you have Application class add the init call as below. If don't, create an Application class and also define it in your AndroidManifest.
+## 5. Application Class
+If you have Application class, add the init call as below. If don't, create an Application class and also define it in your AndroidManifest.
 
 ```java
-public class YourApplicationClass extends Application {
+public class MyApplicationClass extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
@@ -154,33 +148,27 @@ public class YourApplicationClass extends Application {
 ...
 ```
 
-### AndroidManifest 
+## 6. AndroidManifest 
 
 Register service and broadcast receiver in your AndroidManifest.xml as below between application tags.
 
 ```xml
-
-   <application android:name=".YourApplicationClass"
-
+   <application android:name=".MyApplicationClass"
 ...
-
         <receiver
             android:name=".blesh.BleshTemplateResultReceiver"
-            android:enabled="true"
             android:exported="false" >
             <intent-filter>
                 <action android:name="com.blesh.sdk.templateresultaction" />
             </intent-filter>
         </receiver>
 
-        <service android:name=".blesh.BleshHelperService" />
-
+        <service android:name=".blesh.BleshHelperService" android:exported="false" />
 ...
-
    </application>
 ```
 
-## Proguard
+## 7. Proguard
 
 If you are using Proguard, add the following parameters to your Proguard config file(default is 'proguard-android.txt').
 
@@ -200,6 +188,8 @@ If you are using Proguard, add the following parameters to your Proguard config 
 -keepattributes Signature
 # Retain declared checked exceptions for use by a Proxy instance.
 -keepattributes Exceptions
+
+-dontwarn okio.**
 
 ##----Gson----##
 -keepattributes Signature
