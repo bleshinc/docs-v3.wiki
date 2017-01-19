@@ -63,27 +63,17 @@ You can, of course, get more privileges, but NSLocationAlwaysUsage permission is
 **Key:** NSLocationAlwaysUsageDescription
 **Value:** “Your app requires this permission for serving with the best results”
 
-**Key:** NSAppTransportSecurity
-**Value:** NSAllowsArbitraryLoads
-
 **Key:** NSPhotoLibraryUsageDescription
 **Value:** “Your app requires this permission for taking screenshot of campaigns”
 
 Or you can copy & paste the following text to you info.plist file. 
 
 ```
-<key>NSAppTransportSecurity</key>
-    <dict>
-        <key>NSAllowsArbitraryLoads</key>
-        <true/>
-    </dict>
     <key>NSLocationAlwaysUsageDescription</key>
     <string>Your app requires this permission for serving with the best results.</string>
     <key>NSPhotoLibraryUsageDescription</key>
     <string>Your app requires this permission for taking screenshots of campaigns. </string>
 ```
-
-![](http://blesh.com/img/bleshinfoplist.png)
 
 ## 3. Blesh Notification Sound
 
