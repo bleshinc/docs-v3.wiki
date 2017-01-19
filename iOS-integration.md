@@ -116,7 +116,11 @@ BleshSDK needs to be defined in AppDelegate as shown below. This also helps your
 }
 ```
 
-## 5. Initializing Blesh SDK
+## 5. Providing API user and key
+
+Once you delivered your application's bundle ID to us via email, we will register it in our system (ie: com.my.application) and send you API user and key.
+
+## 6. Initializing Blesh SDK
 
 This step involves initializing the BleshSDK in your project once the user credentials are received. If you do not have an APIUser and an APIKey please sign-in to Blesh CMS Platform. APIUser and APIKey are shown next to application definition in your account. Integration Type should be set as “M”. Remaining parameters are optional. IntegrationId field is for the unique subscriber token. You can give any information which makes the subscriber unique in your application’s understanding. Push Token and Optional Key parameters are supplementary parameters reserved for future reference.
 
