@@ -14,22 +14,9 @@ Make sure jcenter repository is included in your project's top level build.gradl
 
 ##### MyApplication/build.gradle
 ```java
-// Top-level build file where you can add configuration options common to all sub-projects/modules.
-buildscript {
-    repositories {
-        jcenter()
-
-    }
-    dependencies {
-        classpath 'com.android.tools.build:gradle:{gradle_version}'
-    }
-}
-
-allprojects {
     repositories {
         jcenter()
     }
-}
 ```
 
 ##### MyApplication/app/build.gradle
@@ -49,7 +36,7 @@ The manifest definitions and permissions we are using, will be automatically mer
 If you are not familiar with how to do that, please refer to our [Blesh Android 6.0 Permissions Guide](https://github.com/bleshinc/docs-v3/wiki/Blesh-Android-6.0-Permissions-Guide) page.
 
 ## 3. Providing API user and key
-Once you delivered your application's package name to us via email, we will register it in our system (ie: com.my.application) and send you API user and key.
+Once you delivered **your application's package name** to us via **email**, we will register it in our system (ie: com.my.application) and send you **API user** and **key**.
 
 ## 4. Implementing BleshHelperService
 
@@ -223,3 +210,7 @@ If you are using Proguard, add the following parameters to your Proguard config 
     public static final ** CREATOR;
 }
 ```
+
+## 8. Share an APK
+
+Once you completed the integration, please share an APK with us. We will check and approve if everything works properly with the integration before you publish your release to the Google Play Store. Thanks!
