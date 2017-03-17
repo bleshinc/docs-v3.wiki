@@ -64,8 +64,14 @@ public class BleshHelperService extends Service {
         super.onCreate();
 
         isHostAppRunning(true);
+    }
 
-        startBlesh("your_api_user", "your_api_key", "your_integration_id");
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+
+        startBlesh("YOUR_API_USER", "YOUR_API_KEY", "YOUR_INTEGRATION_ID");
+
+        return START_STICKY;
     }
 
     @Override
