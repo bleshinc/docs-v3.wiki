@@ -43,7 +43,7 @@ Once you delivered **your application's package name** to us via **email**, we w
 Create a new package named "blesh" in your app package and implement the Service below. 
  
 * Keep in mind that optionalKey and integrationId are optional, both fields accept only String objects.
-* integrationId - some unique id (ie: userId) in case you'd prefer to customize your content for your users.
+* integrationId - some unique id (ie: userId in your app) in case you'd prefer to customize your content for your users.
 
 ```java
 public class BleshHelperService extends Service {
