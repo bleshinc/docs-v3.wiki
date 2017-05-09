@@ -25,7 +25,7 @@ Add Blesh Android SDK dependency to your build.gradle
 ```java
 dependencies {
     ...
-    compile 'com.blesh.sdk:sdk:3.2.8'
+    compile 'com.blesh.sdk:sdk:3.2.10'
     ...
 }
 ```
@@ -69,7 +69,15 @@ public class BleshHelperService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
 
-        startBlesh("YOUR_API_USER", "YOUR_API_KEY", "YOUR_INTEGRATION_ID");
+        try {
+            startService(new BleshIntent.Builder("YOUR_API_USER", "YOUR_API_KEY", "YOUR_INTEGRATION_ID")
+                    //.optionalKey("")                     //(Optional)
+                    //.notificationSmallIcon("small_icon") //small_icon.png (Optional)
+                    //.notificationColor("#890A5B")        //Color Code (Optional)
+                    .getIntent(this));
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+        }
 
         return START_STICKY;
     }
@@ -81,14 +89,6 @@ public class BleshHelperService extends Service {
         isHostAppRunning(false);
 
         stopSelf();
-    }
-
-    public void startBlesh(String apiUser, String apiKey, String integrationId) {
-        try {
-            startService(new BleshIntent.Builder(apiUser, apiKey, integrationId).integrationType("M").optionalKey("").getIntent(this));
-        } catch (IllegalArgumentException e) {
-             e.printStackTrace();
-        }
     }
 
     private void isHostAppRunning(boolean status) {
