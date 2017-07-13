@@ -25,7 +25,7 @@ Add Blesh Android SDK dependency to your build.gradle
 ```java
 dependencies {
     ...
-    compile 'com.blesh.sdk:sdk:3.2.10'
+    compile 'com.blesh.sdk:sdk:3.2.11'
     ...
 }
 ```
@@ -171,50 +171,68 @@ Register service and broadcast receiver in your AndroidManifest.xml as below bet
 
 ## 7. Proguard
 
-If you are using Proguard, add the following parameters to your Proguard config file(default is 'proguard-android.txt').
+If you are using Proguard, add the following parameters to your Proguard config file(default is 'proguard-android.txt'). Please avoid duplication of proguard rules after merging your app and SDK proguard rules!
 
 ```yaml
-##----Blesh----##
+# This is a configuration file for ProGuard.
+# http://proguard.sourceforge.net/index.html#manual/usage.html
+
+##----Blesh----
+-dontwarn com.blesh.sdk.**
 -keep class com.blesh.sdk.** { *; }
--keepattribute InnerClasses
+-keep interface com.blesh.sdk.** { *; }
+-keepattributes Exceptions,InnerClasses,Signature,Deprecated,SourceFile,LineNumberTable,*Annotation*,EnclosingMethod
+##----Blesh----
 
 ##----retrofit----
 # Platform calls Class.forName on types which do not exist on Android to determine platform.
 -dontnote retrofit2.Platform
-# Platform used when running on RoboVM on iOS. Will not be used at runtime.
--dontnote retrofit2.Platform$IOS$MainThreadExecutor
 # Platform used when running on Java 8 VMs. Will not be used at runtime.
 -dontwarn retrofit2.Platform$Java8
-# Retain generic type information for use by reflection by converters and adapters.
--keepattributes Signature
-# Retain declared checked exceptions for use by a Proxy instance.
--keepattributes Exceptions
+##----retrofit----
 
+##------- okhttp ---
 -dontwarn okio.**
+-dontwarn javax.annotation.**
+-dontwarn javax.annotation.Nullable
+-dontwarn javax.annotation.ParametersAreNonnullByDefault
+##------- okhttp ---
 
-##----Gson----##
--keepattributes Signature
--keepattributes *Annotation*
+##----Gson----
+# Gson specific classes
 -keep class sun.misc.Unsafe { *; }
+
+# Application classes that will be serialized/deserialized over Gson
 -keep class com.google.gson.examples.android.model.** { *; }
 
-##----universal-image-loader----##
--keep class com.nostra13.universalimageloader.** { *; }
+# Prevent proguard from stripping interface information from TypeAdapterFactory,
+# JsonSerializer, JsonDeserializer instances (so they can be used in @JsonAdapter)
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+##----Gson----
 
-##----google-play-services----##
+####----universal-image-loader----
+-keep class com.nostra13.universalimageloader.** { *; }
+####----universal-image-loader----
+
+###----google-play-services----##
+-keep public class com.google.android.gms.* { public *; }
+-dontwarn com.google.android.gms.**
+
 -keep class * extends java.util.ListResourceBundle {
     protected Object[][] getContents();
 }
+
 -keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
     public static final *** NULL;
 }
+
 -keepnames @com.google.android.gms.common.annotation.KeepName class *
 -keepclassmembernames class * {
-    @com.google.android.gms.common.annotation.KeepName *;
+    @ccom.google.android.gms.common.annotation.KeepName *;
 }
--keepnames class * implements android.os.Parcelable {
-    public static final ** CREATOR;
-}
+###----google-play-services----##
 ```
 
 ## 8. Share an APK
