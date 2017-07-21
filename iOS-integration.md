@@ -44,7 +44,7 @@ Import BleshSDK.framework in your Xcode project. Find the reference image below.
 
 Other required frameworks are below. You need to import those to your project, as well.
 
-> Accelerate.framework, AudioToolBox.framework, CoreLocation.framework, CoreBluetooth.framework, CoreTelephony.framework and SystemConfiguration.framework.
+> Accelerate.framework, AudioToolBox.framework, CoreLocation.framework, CoreBluetooth.framework, CoreTelephony.framework, SystemConfiguration.framework and UserNotifications.framework.
 
 Please note that if your application uses IDFA, AdSupport.framework also needs to be imported.
 
@@ -81,9 +81,34 @@ Include [BleshNotification.caf](https://www.dropbox.com/s/uex2pnkhgyid02e/BleshN
 
 ![](http://www.blesh.com/wp-content/uploads/2016/08/sound.png)
 
-## 4. Defining Appdelegate
+## 4. Receiving Notification Actions
 
-BleshSDK needs to be defined in AppDelegate as shown below. This also helps your application to manage local notifications.
+BleshSDK needs to be notified about incoming notification interactions. 
+
+For our clients who use UNUserNotificationCenterDelegate, the following must be implemented: 
+
+```
+
+//Called when a notification is delivered when in background or closed
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void (^)())completionHandler{
+    
+    [[Blesh sharedInstance] bleshReceivedUNNotification:response.notification];
+
+    completionHandler();
+    
+}
+
+//Called when a notification is delivered to a foreground app.
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions))completionHandler {
+
+    [[Blesh sharedInstance] bleshReceivedUNNotification:notification];
+     
+    completionHandler(UNNotificationPresentationOptionAlert|UNNotificationPresentationOptionSound);
+}
+
+```
+
+For backward compatibility for devices prior to iOS 10, the following should also be implemented in Application Delegate.
 
 ```
 #import <BleshSDK/Blesh.h>
