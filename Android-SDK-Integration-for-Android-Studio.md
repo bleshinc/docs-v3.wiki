@@ -25,7 +25,7 @@ Add Blesh Android SDK dependency to your build.gradle
 ```java
 dependencies {
     ...
-    compile 'com.blesh.sdk:sdk:3.4.1'
+    compile 'com.blesh.sdk:sdk:3.4.2'
     ...
 }
 ```
