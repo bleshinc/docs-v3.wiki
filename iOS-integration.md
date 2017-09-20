@@ -60,6 +60,12 @@ You can, of course, get more privileges, but NSLocationAlwaysUsage permission is
 
 **Info.plist**
 
+**Key:** NSLocationAlwaysAndWhenInUseUsageDescription
+**Value:** “Your app requires this permission for serving with the best results”
+
+**Key:** NSLocationWhenInUseUsageDescription
+**Value:** “Selecting this option causes a limited experience!”
+
 **Key:** NSLocationAlwaysUsageDescription
 **Value:** “Your app requires this permission for serving with the best results”
 
@@ -69,7 +75,12 @@ You can, of course, get more privileges, but NSLocationAlwaysUsage permission is
 Or you can copy & paste the following text to you info.plist file. 
 
 ```
+
     <key>NSLocationAlwaysUsageDescription</key>
+    <string>Your app requires this permission for serving with the best results.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Selecting this option causes a limited experience!</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
     <string>Your app requires this permission for serving with the best results.</string>
     <key>NSPhotoLibraryUsageDescription</key>
     <string>Your app requires this permission for taking screenshots of campaigns. </string>
