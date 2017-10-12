@@ -175,6 +175,8 @@ In order to continue to receive notifications even when the app is killed/not ru
 
 Once the user receives the push notification and opens it; BleshSDK informs your app that the user has interacted with your content. In order to receive this information, implement the code block below to your app.
 
+***Please note that not implementing this handler will limit user interaction on the campaign.
+
 ```
 [[Blesh sharedInstance] setDidCloseCampaignView:^(NSString* valueType,NSString* value){}];
 ```
