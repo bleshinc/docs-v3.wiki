@@ -1,4 +1,4 @@
-## Migration from previous versions of Blesh SDK
+## Migration from previous versions (below v3.2.4) of Blesh SDK
 1. Remove **Blesh SDK module** that you've created before via aar file from your project.
 2. Delete **startService** method calls and any **LocalBroadcast register/unregister related with BleshTemplateResultReceiver** that already defined in your classes.
 3. Compare your **AndroidManifest** in your project with the code in the document. Delete the redundant definitions in case you have.
