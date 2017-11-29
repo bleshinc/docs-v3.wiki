@@ -14,9 +14,27 @@ Make sure jcenter repository is included in your project's top level build.gradl
 
 ##### MyApplication/build.gradle
 ```java
+buildscript {
     repositories {
         jcenter()
+        google()
     }
+
+...
+
+    ext {
+        /*
+        * DO NOT SET supportLibrary below API LEVEL 26!
+        * All com.android.support and com.google.android.gms:play-services libraries 
+          in app and BleshSDK must use the exact same version specification 
+          (mixing versions can lead to runtime crashes!!!)
+        */
+        versions = [supportLibrary = '26.1.0', playServices = '11.6.2']
+    }
+
+...
+
+}
 ```
 
 ##### MyApplication/app/build.gradle
@@ -25,7 +43,7 @@ Add Blesh Android SDK dependency to your build.gradle
 ```java
 dependencies {
     ...
-    compile 'com.blesh.sdk:sdk:3.4.3'
+    compile 'com.blesh.sdk:sdk:3.4.4'
     ...
 }
 ```
