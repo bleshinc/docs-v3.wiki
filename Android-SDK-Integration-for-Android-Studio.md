@@ -23,13 +23,13 @@ buildscript {
 ...
 
     ext {
-        /*
-        * DO NOT SET supportLibrary below API LEVEL 26!
+       /*
+        * DO NOT SET supportLibrary below API LEVEL 25!
         * All com.android.support and com.google.android.gms:play-services libraries 
           in app and BleshSDK must use the exact same version specification 
           (mixing versions can lead to runtime crashes!!!)
         */
-        versions = [supportLibrary = '26.1.0', playServices = '11.6.2']
+        versions = [supportLibrary = '25.4.0', playServices = '11.6.2']
     }
 
 ...
@@ -43,6 +43,13 @@ Add Blesh Android SDK dependency to your build.gradle
 ```java
 dependencies {
     ...
+
+ /* You can specify like this in case you need any of dependencies in your app
+  * 
+  * compile "com.android.support:support-v4:${supportLibrary}"
+  * compile "com.google.android.gms:play-services-xxx:${playServices}"
+  */
+   ...
     compile 'com.blesh.sdk:sdk:3.4.4'
     ...
 }
