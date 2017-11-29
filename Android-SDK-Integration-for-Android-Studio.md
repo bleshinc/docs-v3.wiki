@@ -24,7 +24,6 @@ buildscript {
 
     ext {
        /*
-        * DO NOT SET supportLibrary below API LEVEL 25!
         * All com.android.support and com.google.android.gms:play-services libraries 
           in app and BleshSDK must use the exact same version specification 
           (mixing versions can lead to runtime crashes!!!)
