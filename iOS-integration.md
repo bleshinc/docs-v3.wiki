@@ -86,6 +86,11 @@ Or you can copy & paste the following text to you info.plist file.
     <string>Your app requires this permission for taking screenshots of campaigns. </string>
 ```
 
+Sometimes, while application is automatically processed, iTunes Connect may reject the binary stating missing 'NSBluetoothPeripheralUsageDescription' key. Although clients will never be presented with this permission since our SDK currently does not use Peripheral API, the following can be added to the info.plist file for convenience. 
+
+**Key:** NSBluetoothPeripheralUsageDescription
+**Value:** “Your app uses bluetooth to receive notifications from nearby devices.”
+
 ## 3. Blesh Notification Sound
 
 Include [BleshNotification.caf](https://www.dropbox.com/s/uex2pnkhgyid02e/BleshNotification.caf?dl=0) in your resources. It will appear as below.
