@@ -28,7 +28,7 @@ buildscript {
           in app and BleshSDK must use the exact same version specification 
           (mixing versions can lead to runtime crashes!!!)
         */
-        versions = [supportLibrary = '27.0.2', playServices = '11.6.2']
+        versions = [supportLibrary = '27.0.2', playServices = '11.8.0']
     }
 
 ...
@@ -44,14 +44,14 @@ dependencies {
     ...
 
    /* 
-    * You can specify like this in case you need any of dependencies in your app
+    * You can specify dependencies like below in case you need any of them in your app
     * 
     * compile "com.android.support:support-v4:${supportLibrary}"
     * compile "com.google.android.gms:play-services-xxx:${playServices}"
     */
 
     ...
-    compile 'com.blesh.sdk:sdk:3.4.5'
+    compile 'com.blesh.sdk:sdk:3.4.8'
     ...
 }
 ```
