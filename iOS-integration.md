@@ -61,22 +61,27 @@ You can, of course, get more privileges, but NSLocationAlwaysUsage permission is
 **Info.plist**
 
 **Key (iOS 10):** NSLocationAlwaysAndWhenInUseUsageDescription
+
 **Key (iOS 11):** NSPhotoLibraryAddUsageDescription
+
 **Value:** “Your app requires this permission for serving with the best results”
 
 **Key:** NSLocationWhenInUseUsageDescription
+
 **Value:** “Selecting this option causes a limited experience!”
 
 **Key:** NSLocationAlwaysUsageDescription
+
 **Value:** “Your app requires this permission for serving with the best results”
 
 **Key:** NSPhotoLibraryUsageDescription
+
 **Value:** “Your app requires this permission for taking screenshot of campaigns”
 
 Or you can copy & paste the following text to you info.plist file. 
 
 ```
-
+    
     <key>NSLocationAlwaysUsageDescription</key>
     <string>Your app requires this permission for serving with the best results.</string>
     <key>NSLocationWhenInUseUsageDescription</key>
@@ -85,6 +90,8 @@ Or you can copy & paste the following text to you info.plist file.
     <string>Your app requires this permission for serving with the best results.</string>
     <key>NSPhotoLibraryUsageDescription</key>
     <string>Your app requires this permission for taking screenshots of campaigns. </string>
+    <key> NSPhotoLibraryAddUsageDescription </key>
+    <string>Your app requires this permission for taking screenshots of campaigns.</string>
 ```
 
 Sometimes, while application is automatically processed, iTunes Connect may reject the binary stating missing 'NSBluetoothPeripheralUsageDescription' key. Although clients will never be presented with this permission since our SDK currently does not use Peripheral API, the following can be added to the info.plist file for convenience. 
