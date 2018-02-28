@@ -60,9 +60,7 @@ You can, of course, get more privileges, but NSLocationAlwaysUsage permission is
 
 **Info.plist**
 
-**Key (iOS 10):** NSLocationAlwaysAndWhenInUseUsageDescription
-
-**Key (iOS 11):** NSPhotoLibraryAddUsageDescription
+**Key:** NSLocationAlwaysAndWhenInUseUsageDescription
 
 **Value:** “Your app requires this permission for serving with the best results”
 
@@ -74,7 +72,9 @@ You can, of course, get more privileges, but NSLocationAlwaysUsage permission is
 
 **Value:** “Your app requires this permission for serving with the best results”
 
-**Key:** NSPhotoLibraryUsageDescription
+**Key (iOS 10):** NSPhotoLibraryUsageDescription
+
+**Key (iOS 11):** NSPhotoLibraryAddUsageDescription
 
 **Value:** “Your app requires this permission for taking screenshot of campaigns”
 
