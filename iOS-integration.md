@@ -60,7 +60,8 @@ You can, of course, get more privileges, but NSLocationAlwaysUsage permission is
 
 **Info.plist**
 
-**Key:** NSLocationAlwaysAndWhenInUseUsageDescription
+**Key (iOS 10):** NSLocationAlwaysAndWhenInUseUsageDescription
+**Key (iOS 11):** NSPhotoLibraryAddUsageDescription
 **Value:** “Your app requires this permission for serving with the best results”
 
 **Key:** NSLocationWhenInUseUsageDescription
