@@ -55,6 +55,7 @@ dependencies {
     ...
 }
 ```
+> The apps that depend on **_compileSdkVersion 27_** may use **_compile 'com.blesh.sdk:sdk:3.4.10'_** and **_versions = [supportLibrary = '27.1.0', playServices = '11.8.0']_**
 
 ## 2. Required Permissions as of Android 6.0
 
