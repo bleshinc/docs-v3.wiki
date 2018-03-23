@@ -93,11 +93,14 @@ Or you can copy & paste the following text to you info.plist file.
     <key> NSPhotoLibraryAddUsageDescription </key>
     <string>Your app requires this permission for taking screenshots of campaigns.</string>
 ```
+### IMPORTANT NOTES:
 
 Sometimes, while application is automatically processed, iTunes Connect may reject the binary stating missing 'NSBluetoothPeripheralUsageDescription' key. Although clients will never be presented with this permission since our SDK currently does not use Peripheral API, the following can be added to the info.plist file for convenience. 
 
 **Key:** NSBluetoothPeripheralUsageDescription
 **Value:** “Your app uses bluetooth to receive notifications from nearby devices.”
+
+Please also note that BleshSDK does not require any Background Mode under Application Capabilities. Beacon and geofence monitoring does NOT require 'Location Updates' as a Background Mode, please be aware that mistakenly selecting this option can result in Apple rejecting your application.
 
 ## 3. Blesh Notification Sound
 
