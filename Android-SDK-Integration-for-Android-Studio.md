@@ -46,16 +46,16 @@ dependencies {
    /* 
     * You can specify dependencies like below in case you need any of them in your app
     * 
-    * compile "com.android.support:support-v4:${supportLibrary}"
-    * compile "com.google.android.gms:play-services-xxx:${playServices}"
+    * implementation "com.android.support:support-v4:${supportLibrary}"
+    * implementation "com.google.android.gms:play-services-xxx:${playServices}"
     */
 
     ...
-    compile 'com.blesh.sdk:sdk:3.4.9'
+    implementation 'com.blesh.sdk:sdk:3.4.9'
     ...
 }
 ```
-> The apps that depend on **_compileSdkVersion 27_** may use **_compile 'com.blesh.sdk:sdk:3.4.10'_** and **_versions = [supportLibrary = '27.1.0', playServices = '11.8.0']_**
+> The apps that depend on **_compileSdkVersion 27_** may use **implementation 'com.blesh.sdk:sdk:3.4.10'_** and **_versions = [supportLibrary = '27.1.0', playServices = '11.8.0']_**
 
 ## 2. Required Permissions as of Android 6.0
 
