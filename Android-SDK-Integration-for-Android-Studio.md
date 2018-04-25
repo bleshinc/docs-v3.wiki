@@ -100,8 +100,8 @@ public class BleshHelperService extends Service {
         try {
             startService(new BleshIntent.Builder("YOUR_API_USER", "YOUR_API_KEY", "YOUR_INTEGRATION_ID")
                     //.optionalKey("")                     //(Optional)
-                    //.notificationSmallIcon("small_icon") //small_icon.png (Optional)
-                    //.notificationColor("#890A5B")        //Color Code (Optional)
+                    //.notificationSmallIcon("small_icon") //small_icon.png (For Notification)
+                    //.notificationColor("#890A5B")        //Color Code (For Notification, Optional)
                     .getIntent(this));
         } catch (IllegalArgumentException e) {
             e.printStackTrace();
