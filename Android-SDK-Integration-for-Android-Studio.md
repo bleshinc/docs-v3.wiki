@@ -28,7 +28,7 @@ buildscript {
           in app and BleshSDK must use the exact same version specification 
           (mixing versions can lead to runtime crashes!!!)
         */
-        versions = [supportLibrary = '25.4.0', playServices = '11.8.0']
+        versions = [supportLibrary = '27.1.1', playServices = '12.0.1']
     }
 
 ...
@@ -51,11 +51,9 @@ dependencies {
     */
 
     ...
-    implementation 'com.blesh.sdk:sdk:3.4.9'
+    implementation 'com.blesh.sdk:sdk:3.4.12'
     ...
 }
-```
-> The apps that depend on **_compileSdkVersion 27_** may use **implementation 'com.blesh.sdk:sdk:3.4.10'_** and **_versions = [supportLibrary = '27.1.0', playServices = '11.8.0']_**
 
 ## 2. Required Permissions as of Android 6.0
 
