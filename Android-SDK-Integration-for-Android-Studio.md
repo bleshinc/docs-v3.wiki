@@ -54,7 +54,7 @@ dependencies {
     implementation 'com.blesh.sdk:sdk:3.4.12'
     ...
 }
-
+```
 ## 2. Required Permissions as of Android 6.0
 
 The manifest definitions and permissions we are using, will be automatically merged with your application module's manifest, once you add Blesh Android SDK dependency into project as shown above. However, one of the dangerous permissions that Blesh is using to operate properly, ACCESS_FINE_LOCATION, requires you to request for the permission at runtime from your users.
