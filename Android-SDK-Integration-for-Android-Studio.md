@@ -62,7 +62,7 @@ The manifest definitions and permissions we are using, will be automatically mer
 If you are not familiar with how to do that, please refer to our [Blesh Android 6.0 Permissions Guide](https://github.com/bleshinc/docs-v3/wiki/Blesh-Android-6.0-Permissions-Guide) page.
 
 ## 3. Providing API user and key
-Once you delivered **your application's package name** to us via **email**, we will register it in our system (ie: com.my.application) and send you **API user** and **key**.
+Once you delivered **your application's applicationId** to us via **email**, we will register it in our system (ie: com.my.application) and send you **API user** and **key**.
 
 ## 4. Implementing BleshHelperService
 
