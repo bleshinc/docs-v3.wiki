@@ -1,1 +1,1 @@
-# This document is depreciated. Please refer to https://github.com/bleshinc/docs/wiki/iOS-integration
+# This document is deprecated. Please refer to https://github.com/bleshinc/docs
